@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Task Manager</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Boxicons for Modern Icons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="header-text">
+                <h1>Taskmaster</h1>
+                <p>Organize your day efficiently</p>
+            </div>
+            <div class="header-date" id="currentDate"></div>
+        </header>
+
+        <section class="top-controls">
+            <div class="search-wrap">
+                <i class='bx bx-search'></i>
+                <input type="text" id="searchInput" placeholder="Search tasks...">
+            </div>
+        </section>
+
+        <section class="add-task-section">
+            <form id="taskForm">
+                <div class="input-wrap">
+                    <input type="text" id="taskInput" placeholder="What needs to be done?" autocomplete="off">
+                </div>
+                <button type="submit" class="btn-primary">
+                    <i class='bx bx-plus'></i> Add
+                </button>
+            </form>
+        </section>
+
+        <section class="filters-section">
+            <div class="filter-tabs">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="active">Active</button>
+                <button class="filter-btn" data-filter="completed">Completed</button>
+            </div>
+        </section>
+
+        <section class="task-list-section">
+            <ul id="taskList" class="task-list">
+                <!-- Tasks will be injected here -->
+            </ul>
+            <div id="emptyState" class="empty-state hidden">
+                <div class="empty-icon">
+                    <i class='bx bx-check-double'></i>
+                </div>
+                <h3>All caught up!</h3>
+                <p>No tasks found. Add one above.</p>
+            </div>
+        </section>
+
+        <footer class="app-footer">
+            <span class="tasks-count" id="taskCount">0 tasks remaining</span>
+            <button class="btn-clear" id="clearCompletedBtn">Clear Completed</button>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
